@@ -13,23 +13,18 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 import javax.swing.Box;
-import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.SwingConstants;
 
 import App.DesktopApp.CustomControl.PatButton;
 import App.DesktopApp.CustomControl.PatLabel;
 import App.DesktopApp.CustomControl.PatTextBox;
 import BusinessLogic.FactoryBL;
 import DataAccess.DTOs.AvionDTO;
-import DataAccess.DTOs.AvionDTO;
-import DataAccess.DTOs.AvionDTO;
+
 import DataAccess.DAOs.AvionDAO;
-import Infrastructure.AppConfig;
-import Infrastructure.AppException;
 import Infrastructure.AppMSG;
 import Infrastructure.AppStyle;
 import Infrastructure.Tools.CMD;
@@ -72,7 +67,7 @@ public class PAvion extends JPanel implements ActionListener {
         boolean isDTONull = (dtoAvion == null || dtoAvion.getIdAvion() == null);
         txtIdAvion.setText((isDTONull) ? " " : dtoAvion.getIdAvion().toString());
         txtSerie.setText((isDTONull) ? " " : dtoAvion.getSerie());
-        txtCantidadAsientos.((isDTONull) ? " " : dtoAvion.getCantidadAsientos());
+        txtCantidadAsientos.setText((isDTONull) ? " " : dtoAvion.getCantidadAsientos().toString());
         lblTotalReg.setText(regAct.toString() + " de " + regMax);
     }
 
@@ -197,7 +192,8 @@ public class PAvion extends JPanel implements ActionListener {
     int tbAncho = 550, tbAlto = 150; // tabla de datos
     private PatLabel lblTitulo = new PatLabel("TIPO DE Avion"),
             lblIdAvion = new PatLabel(" Código Avion :"),
-            lblNombre = new PatLabel("*Tipo de Avion:"),
+            lblSerie = new PatLabel("*Serie de Avion:"),
+            lblCantAsientos = new PatLabel("Cantidad de Asientos"),
             lblTotalReg = new PatLabel(" 0 de 0 ");
     private PatTextBox txtIdAvion = new PatTextBox(),
             txtSerie = new PatTextBox(),
@@ -301,12 +297,21 @@ public class PAvion extends JPanel implements ActionListener {
 
         gbc.gridy = 6;
         gbc.gridx = 0;
-        add(lblNombre, gbc);
+        add(lblSerie, gbc);
         gbc.gridy = 6;
         gbc.gridx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.gridwidth = GridBagConstraints.REMAINDER; // Indica que este componente ocupa toda la fila
         add(txtSerie, gbc);
+
+        gbc.gridy = 7;
+        gbc.gridx = 0;
+        add(lblCantAsientos, gbc);
+        gbc.gridy = 7;
+        gbc.gridx = 1;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.gridwidth = GridBagConstraints.REMAINDER; // Indica que este componente ocupa toda la fila
+        add(txtCantidadAsientos, gbc);
 
         // gbc.gridy = 7;
         // gbc.gridx = 1;

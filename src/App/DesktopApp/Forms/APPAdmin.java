@@ -20,6 +20,7 @@ import Infrastructure.AppMSG;
 public class APPAdmin extends JPanel {
     private final List<PatButton> menuItems = new ArrayList<>();
     private final JPanel buttonsPanel = new JPanel();
+    private PatButton btnTablaAviones;
     private PatButton btnVolver;
 
     public APPAdmin() {
@@ -50,7 +51,7 @@ public class APPAdmin extends JPanel {
         PatButton btnTabalaVuelos = new PatButton("Mostrar Vuelos");
         PatButton btnTablaPasajeros = new PatButton("Pasajeros Registrados");
         PatButton btnTablaReservas = new PatButton("Reservas Registradas");
-        PatButton btnTablaAviones = new PatButton("Aviones Registrados");
+        btnTablaAviones = new PatButton("Aviones Registrados");
         PatButton btnTablaPaises = new PatButton("Paises Registrados");
         btnVolver = new PatButton("Volver");
 
@@ -59,7 +60,6 @@ public class APPAdmin extends JPanel {
         btnTabalaVuelos.addActionListener(notImplemented);
         btnTablaPasajeros.addActionListener(notImplemented);
         btnTablaReservas.addActionListener(notImplemented);
-        btnTablaAviones.addActionListener(notImplemented);
         btnTablaPaises.addActionListener(notImplemented);
 
         addMenuItem(btnRegistroVuelos);
@@ -81,6 +81,10 @@ public class APPAdmin extends JPanel {
 
     public void addActionVolver(ActionListener action) {
         btnVolver.addActionListener(action);
+    }
+
+    public void addActionTablaAviones(ActionListener action) {
+        btnTablaAviones.addActionListener(action);
     }
 
     public List<PatButton> getMenuItems() {
