@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.imageio.ImageIO;
-import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -40,10 +39,6 @@ public class APPCliente extends JPanel {
         // panel para los items del menu
         buttonsPanel.setLayout(new BoxLayout(buttonsPanel, BoxLayout.Y_AXIS));
         add(buttonsPanel);
-
-        // glue para empujar el copyright
-        add(Box.createVerticalGlue());
-        add(new JLabel(" ──❰ 🛬 ❱── © Airport"));
     }
 
     public void addMenuItem(PatButton button) {
