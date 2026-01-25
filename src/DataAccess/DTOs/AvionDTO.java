@@ -12,8 +12,8 @@ public class AvionDTO {
     public AvionDTO() {
     }
 
-    public AvionDTO(Integer idAvion, String serie, Integer cantidadAsientos, String descripcion) {
-        IdAvion = idAvion;
+    public AvionDTO(String serie, Integer cantidadAsientos, String descripcion) {
+        IdAvion = 0;
         Serie = serie;
         CantidadAsientos = cantidadAsientos;
         Descripcion = descripcion;
