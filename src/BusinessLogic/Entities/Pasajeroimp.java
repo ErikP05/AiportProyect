@@ -14,7 +14,15 @@ public class Pasajeroimp implements IPasajeroService {
 
 	@Override
 	public boolean registrarPasajero(String nombre, String apellido, String cedula, String email, String uidRfid, String fechaNacimiento, int idSexo) throws Exception {
-		PasajeroDTO pasajero = new PasajeroDTO(null, idSexo, nombre, apellido, cedula, uidRfid, email, fechaNacimiento, null);
+		// Verificar si el UidRfid ya existe
+		if (pasajeroDAO.readByUidRfid(uidRfid) != null) {
+			throw new AppException("El UID RFID ya está registrado: " + uidRfid);
+		}
+		// Verificar si la Cedula ya existe
+		if (pasajeroDAO.readByCedula(cedula) != null) {
+			throw new AppException("La cédula ya está registrada: " + cedula);
+		}
+		PasajeroDTO pasajero = new PasajeroDTO(null, idSexo, nombre, apellido, cedula, uidRfid, email, fechaNacimiento, null, fechaNacimiento, fechaNacimiento);
 		return pasajeroDAO.create(pasajero);
 	}
 

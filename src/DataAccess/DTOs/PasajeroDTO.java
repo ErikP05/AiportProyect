@@ -10,7 +10,6 @@ public class PasajeroDTO {
     private String UidRfid;
     private String Email;
     private String FechaNacimiento;
-    private String Descripcion;
     private String Estado;
     private String FechaCreacion;
     private String FechaModifica;
@@ -20,7 +19,7 @@ public class PasajeroDTO {
 
     public PasajeroDTO(Integer idPasajero, Integer idSexo, String nombre, String apellido, String cedula,
             String uidRfid,
-            String email, String fechaNacimiento, String descripcion) {
+            String email, String fechaNacimiento) {
         IdPasajero = idPasajero;
         IdSexo = idSexo;
         Nombre = nombre;
@@ -29,12 +28,11 @@ public class PasajeroDTO {
         UidRfid = uidRfid;
         Email = email;
         FechaNacimiento = fechaNacimiento;
-        Descripcion = descripcion;
     }
 
     public PasajeroDTO(Integer idPasajero, Integer idSexo, String nombre, String apellido, String cedula,
             String uidRfid,
-            String email, String fechaNacimiento, String descripcion, String estado, String fechaCreacion,
+            String email, String fechaNacimiento, String estado, String fechaCreacion,
             String fechaModifica) {
         IdPasajero = idPasajero;
         IdSexo = idSexo;
@@ -44,7 +42,6 @@ public class PasajeroDTO {
         UidRfid = uidRfid;
         Email = email;
         FechaNacimiento = fechaNacimiento;
-        Descripcion = descripcion;
         Estado = estado;
         FechaCreacion = fechaCreacion;
         FechaModifica = fechaModifica;
@@ -114,14 +111,6 @@ public class PasajeroDTO {
         FechaNacimiento = fechaNacimiento;
     }
 
-    public String getDescripcion() {
-        return Descripcion;
-    }
-
-    public void setDescripcion(String descripcion) {
-        Descripcion = descripcion;
-    }
-
     public String getEstado() {
         return Estado;
     }
@@ -157,7 +146,6 @@ public class PasajeroDTO {
                 + "\n UidRfid        : " + getUidRfid()
                 + "\n Email          : " + getEmail()
                 + "\n FechaNacimiento: " + getFechaNacimiento()
-                + "\n Descripcion    : " + getDescripcion()
                 + "\n Estado         : " + getEstado()
                 + "\n FechaCreacion  : " + getFechaCreacion()
                 + "\n FechaModifica  : " + getFechaModifica();
