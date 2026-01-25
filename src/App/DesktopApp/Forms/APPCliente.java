@@ -2,6 +2,7 @@ package App.DesktopApp.Forms;
 
 import java.awt.Dimension;
 import java.awt.Image;
+import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,13 +15,17 @@ import javax.swing.JPanel;
 
 import App.DesktopApp.CustomControl.PatButton;
 import Infrastructure.AppConfig;
+import Infrastructure.AppMSG;
 
 public class APPCliente extends JPanel {
     private final List<PatButton> menuItems = new ArrayList<>();
     private final JPanel buttonsPanel = new JPanel();
 
+    private PatButton btnVolver;
+
     public APPCliente() {
         initComponents();
+        initButtons();
     }
 
     private void initComponents() {
@@ -41,11 +46,28 @@ public class APPCliente extends JPanel {
         add(buttonsPanel);
     }
 
+    private void initButtons() {
+        PatButton btnUsuarioVuelos = new PatButton(" Mis Vuelos");
+        PatButton btnUsuarioChekin = new PatButton(" Realizar Chekin");
+        btnVolver = new PatButton("Volver");
+
+        btnUsuarioVuelos.addActionListener(e -> AppMSG.showError("Ejecutado"));
+        btnUsuarioChekin.addActionListener(e -> AppMSG.showError("Ejecutado"));
+
+        addMenuItem(btnUsuarioVuelos);
+        addMenuItem(btnUsuarioChekin);
+        addMenuItem(btnVolver);
+    }
+
     public void addMenuItem(PatButton button) {
         menuItems.add(button);
         buttonsPanel.add(button);
         buttonsPanel.revalidate();
         buttonsPanel.repaint();
+    }
+
+    public void addActionVolver(ActionListener ejecutar) {
+        btnVolver.addActionListener(ejecutar);
     }
 
     public List<PatButton> getMenuItems() {

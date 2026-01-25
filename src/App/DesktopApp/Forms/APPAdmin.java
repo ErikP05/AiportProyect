@@ -2,6 +2,7 @@ package App.DesktopApp.Forms;
 
 import java.awt.Dimension;
 import java.awt.Image;
+import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,13 +15,16 @@ import javax.swing.JPanel;
 
 import App.DesktopApp.CustomControl.PatButton;
 import Infrastructure.AppConfig;
+import Infrastructure.AppMSG;
 
 public class APPAdmin extends JPanel {
     private final List<PatButton> menuItems = new ArrayList<>();
     private final JPanel buttonsPanel = new JPanel();
+    private PatButton btnVolver;
 
     public APPAdmin() {
         initComponents();
+        initButtons();
     }
 
     private void initComponents() {
@@ -41,11 +45,42 @@ public class APPAdmin extends JPanel {
         add(buttonsPanel);
     }
 
+    private void initButtons() {
+        PatButton btnRegistroVuelos = new PatButton("Registrar Vuelos");
+        PatButton btnTabalaVuelos = new PatButton("Mostrar Vuelos");
+        PatButton btnTablaPasajeros = new PatButton("Pasajeros Registrados");
+        PatButton btnTablaReservas = new PatButton("Reservas Registradas");
+        PatButton btnTablaAviones = new PatButton("Aviones Registrados");
+        PatButton btnTablaPaises = new PatButton("Paises Registrados");
+        btnVolver = new PatButton("Volver");
+
+        ActionListener notImplemented = e -> AppMSG.showError("Ejecutado");
+        btnRegistroVuelos.addActionListener(notImplemented);
+        btnTabalaVuelos.addActionListener(notImplemented);
+        btnTablaPasajeros.addActionListener(notImplemented);
+        btnTablaReservas.addActionListener(notImplemented);
+        btnTablaAviones.addActionListener(notImplemented);
+        btnTablaPaises.addActionListener(notImplemented);
+
+        addMenuItem(btnRegistroVuelos);
+        addMenuItem(btnTabalaVuelos);
+        addMenuItem(btnTablaPasajeros);
+        addMenuItem(btnTablaReservas);
+        addMenuItem(btnTablaAviones);
+        addMenuItem(btnTablaPaises);
+        addMenuItem(btnVolver);
+
+    }
+
     public void addMenuItem(PatButton button) {
         menuItems.add(button);
         buttonsPanel.add(button);
         buttonsPanel.revalidate();
         buttonsPanel.repaint();
+    }
+
+    public void addActionVolver(ActionListener action) {
+        btnVolver.addActionListener(action);
     }
 
     public List<PatButton> getMenuItems() {
