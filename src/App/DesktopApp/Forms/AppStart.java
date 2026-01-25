@@ -3,6 +3,7 @@ package App.DesktopApp.Forms;
 import java.awt.BorderLayout;
 import java.awt.Container;
 
+import javax.security.auth.login.AppConfigurationEntry;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
@@ -12,24 +13,26 @@ import Infrastructure.AppMSG;
 
 public class AppStart extends JFrame {
     AppMenu pnlMenu = new AppMenu();
+    APPCliente pnlCliente = new APPCliente();
+    APPAdmin pnlAdmin = new APPAdmin();
     JPanel pnlMain = new PHome();
 
     public AppStart(String tilteApp) {
         initComponents(tilteApp);
 
         PatButton btnHome = new PatButton(" Home");
-        PatButton btnSexo = new PatButton(" Sexo");
-        PatButton btnHormiga = new PatButton(" Hormigas Guardadas");
+        PatButton btnCliente = new PatButton(" Cliente");
+        PatButton btnAdmin = new PatButton(" Administrador");
         PatButton btnTest = new PatButton(" validar");
 
         btnHome.addActionListener(e -> setPanel(new PHome()));
-        // btnSexo.addActionListener(e -> setPanel(new PSexo()));
-        // btnHormiga.addActionListener(e -> setPanel(new PHormiga()));
+        btnCliente.addActionListener(e -> setPanel(new APPCliente()));
+        btnAdmin.addActionListener(e -> setPanel(new APPAdmin()));
         btnTest.addActionListener(e -> AppMSG.showError("mensaje de error"));
 
         pnlMenu.addMenuItem(btnHome);
-        // pnlMenu.addMenuItem(btnSexo);
-        // pnlMenu.addMenuItem(btnHormiga);
+        pnlMenu.addMenuItem(btnCliente);
+        pnlMenu.addMenuItem(btnAdmin);
         pnlMenu.addMenuItem(btnTest);
 
     }
@@ -45,7 +48,7 @@ public class AppStart extends JFrame {
 
     private void initComponents(String tilteApp) {
         setTitle(tilteApp);
-        setSize(930, 600);
+        setSize(1100, 760);
         setResizable(false);
         setLocationRelativeTo(null); // Centrar en la pantalla
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);

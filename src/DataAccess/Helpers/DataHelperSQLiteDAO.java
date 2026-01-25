@@ -189,13 +189,35 @@ public class DataHelperSQLiteDAO<T> implements IDAO<T> {
     }
 
     @Override
-    public Integer getMaxReg() throws AppException {
+    public Integer getMaxReg(String tableCelName) throws AppException {
+        String sql = String.format("SELECT MAX(%s) FROM %s WHERE Estado = 'A'", tableCelName, tableName);
+        try (PreparedStatement stmt = openConnection().prepareStatement(sql);
+                ResultSet rs = stmt.executeQuery()) {
+            return rs.next() ? rs.getInt(1) : 0;
+        } catch (SQLException e) {
+            throw new AppException(null, e, getClass(), "getMaxReg(...)");
+        }
+    }
+
+    @Override
+    public Integer getMinReg(String tableCelName) throws AppException {
+        String sql = String.format("SELECT MIN(%s) FROM %s WHERE Estado = 'A'", tableCelName, tableName);
+        try (PreparedStatement stmt = openConnection().prepareStatement(sql);
+                ResultSet rs = stmt.executeQuery()) {
+            return rs.next() ? rs.getInt(1) : 0;
+        } catch (SQLException e) {
+            throw new AppException(null, e, getClass(), "getMinReg(...)");
+        }
+    }
+
+    @Override
+    public Integer getCountReg() throws AppException {
         String sql = String.format("SELECT COUNT(*) FROM %s WHERE Estado = 'A'", tableName);
         try (PreparedStatement stmt = openConnection().prepareStatement(sql);
                 ResultSet rs = stmt.executeQuery()) {
             return rs.next() ? rs.getInt(1) : 0;
         } catch (SQLException e) {
-            throw new AppException(null, e, getClass(), "getMaxReg");
+            throw new AppException(null, e, getClass(), "getCountReg(...)");
         }
     }
 
