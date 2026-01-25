@@ -11,6 +11,7 @@ DROP TABLE IF EXISTS Avion;
 
 DROP TABLE IF EXISTS Sexo;
 
+
 CREATE TABLE
     Sexo (
         IdSexo INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -30,6 +31,17 @@ CREATE TABLE
         FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
         FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
     );
+
+CREATE TABLE IF NOT EXISTS 
+    Pais (
+        IdPais INTEGER PRIMARY KEY AUTOINCREMENT,
+        Nombre TEXT NOT NULL UNIQUE,
+        iso2 TEXT UNIQUE,
+        iso3 TEXT UNIQUE
+);
+ALTER TABLE Vuelo ADD COLUMN IdPaisOrigen INTEGER;
+ALTER TABLE Vuelo ADD COLUMN IdPaisDestino INTEGER;
+-- y agregar FOREIGN KEY a Pais(id)
 
 CREATE TABLE
     PaisOrigen (
@@ -87,6 +99,34 @@ CREATE TABLE
         FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
     );
 
+
+
+-- Relación del tag con el pasajero
+CREATE TABLE IF NOT EXISTS 
+    RFIDTag (
+        IdRFIDTag INTEGER PRIMARY KEY AUTOINCREMENT,
+        IdPasajero INTEGER NOT NULL REFERENCES Pasajero(IdPasajero),
+        Estado VARCHAR(1) NOT NULL DEFAULT 'A',
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+);
+
+-- Auditoría del proceso (opcional pero recomendable)
+CREATE TABLE IF NOT EXISTS 
+    CheckInLog (
+        IdCheckInLog INTEGER PRIMARY KEY AUTOINCREMENT,
+        IdRFIDTag TEXT NOT NULL,
+        IdPasajero INTEGER,
+        IdVuelo INTEGER,
+        ResultadoCode TEXT NOT NULL,    -- OK, TAG_UNASSIGNED, INVALID_FLIGHT, etc.
+        Mensaje TEXT,
+        Estado VARCHAR(1) NOT NULL DEFAULT 'A',
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+);
+
+
+
 INSERT INTO Sexo (Nombre, Descripcion) VALUES
                  ('Masculino', 'Sexo Masculino'),
                  ('Femenino', 'Sexo Femenino'),
@@ -111,6 +151,6 @@ INSERT INTO Avion (Serie, CantidadAsientos) VALUES
     ('B737', 160),
     ('E190', 100);
 
-
-
--- End of Script
+INSERT INTO Pasajero (IdSexo, Nombre, Apellido, Cedula, UidRfid, Email, FechaNacimiento) VALUES
+    (1, 'John', 'Doe', '123456789', 'RFID123456', '');
+    

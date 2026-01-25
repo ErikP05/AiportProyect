@@ -1,8 +1,14 @@
-//  © 2K26 ❱──💀──❰ pat_mic ? code is life : life is code
 package BusinessLogic;
 
 import java.util.List;
 
+import BusinessLogic.Entities.CheckInServiceimp;
+import BusinessLogic.Interfaces.ICheckInService;
+import DataAccess.DAOs.AsientoDAO;
+import DataAccess.DAOs.RFIDDAO;
+import DataAccess.DAOs.ReservaDAO;
+import DataAccess.DAOs.VueloDAO;
+import DataAccess.Helpers.DataHelperSQLiteDAO;
 import DataAccess.Interfaces.IDAO;
 import Infrastructure.AppException;
 
@@ -17,6 +23,20 @@ public class FactoryBL<T>  {
             throw new RuntimeException(er);
         }
     }
+
+    private final DataHelperSQLiteDAO T;
+    public FactoryBL(DataHelperSQLiteDAO T) { this.T = T; }
+
+    public CheckInServiceimp createCheckInService() {
+        ReservaDAO reservaDAO = new ReservaSQLiteDAO(T);
+        VueloDAO vueloDAO = new VueloSQLiteDAO(T);
+        RFIDDAO rfidDAO = new RFIDSQLiteDAO(T);
+        AsientoDAO asientoDAO = new AsientoSQLiteDAO(T);
+        return new ICheckInService(rfidDAO, reservaDAO, vueloDAO, asientoDAO, T);
+    }
+
+
+
 
     // Constructor que usa un Supplier para crear la instancia de T
     // public FactoryBL(Supplier<IDAO<T>> supplier) {
