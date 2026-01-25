@@ -1,4 +1,3 @@
-
 package Infrastructure;
 
 import java.io.FileWriter;

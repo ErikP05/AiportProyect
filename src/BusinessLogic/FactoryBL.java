@@ -8,7 +8,6 @@ import DataAccess.DAOs.AsientoDAO;
 import DataAccess.DAOs.RFIDDAO;
 import DataAccess.DAOs.ReservaDAO;
 import DataAccess.DAOs.VueloDAO;
-import DataAccess.Helpers.DataHelperSQLiteDAO;
 import DataAccess.Interfaces.IDAO;
 import Infrastructure.AppException;
 
@@ -24,27 +23,23 @@ public class FactoryBL<T>  {
         }
     }
 
-    private final DataHelperSQLiteDAO T;
-    public FactoryBL(DataHelperSQLiteDAO T) { this.T = T; }
+    // Eliminado campo y constructor innecesario
 
-    public CheckInServiceimp createCheckInService() {
-        ReservaDAO reservaDAO = new ReservaSQLiteDAO(T);
-        VueloDAO vueloDAO = new VueloSQLiteDAO(T);
-        RFIDDAO rfidDAO = new RFIDSQLiteDAO(T);
-        AsientoDAO asientoDAO = new AsientoSQLiteDAO(T);
-        return new ICheckInService(rfidDAO, reservaDAO, vueloDAO, asientoDAO, T);
+    public ICheckInService createCheckInService() throws AppException {
+        ReservaDAO reservaDAO = new ReservaDAO();
+        VueloDAO vueloDAO = new VueloDAO();
+        RFIDDAO rfidDAO = new RFIDDAO();
+        AsientoDAO asientoDAO = new AsientoDAO();
+        return new CheckInServiceimp(rfidDAO, reservaDAO, vueloDAO, asientoDAO);
     }
 
 
 
 
-    // Constructor que usa un Supplier para crear la instancia de T
-    // public FactoryBL(Supplier<IDAO<T>> supplier) {
-    //     this.oDAO = supplier.get(); 
-    // }
+    // ...existing code...
  
     public List<T> getAll() throws AppException {
-         return oDAO.readAll();
+        return oDAO.readAll();
     }
 
     public T getBy(Integer id) throws AppException {
