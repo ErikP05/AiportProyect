@@ -3,7 +3,6 @@ package App.DesktopApp.Forms;
 import java.awt.BorderLayout;
 import java.awt.Container;
 
-import javax.security.auth.login.AppConfigurationEntry;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
@@ -26,8 +25,8 @@ public class AppStart extends JFrame {
         PatButton btnTest = new PatButton(" validar");
 
         btnHome.addActionListener(e -> setPanel(new PHome()));
-        btnCliente.addActionListener(e -> setPanel(new APPCliente()));
-        btnAdmin.addActionListener(e -> setPanel(new APPAdmin()));
+        btnCliente.addActionListener(e -> initPCliente("Modo Cliente"));
+        btnAdmin.addActionListener(e -> initPAdmin("Modo Administrado"));
         btnTest.addActionListener(e -> AppMSG.showError("mensaje de error"));
 
         pnlMenu.addMenuItem(btnHome);
@@ -59,6 +58,40 @@ public class AppStart extends JFrame {
 
         // Agregar los paneles al contenedor
         container.add(pnlMenu, BorderLayout.WEST);
+        container.add(pnlMain, BorderLayout.CENTER);
+        setVisible(true);
+    }
+
+    private void initPCliente(String tilteApp) {
+        setTitle(tilteApp);
+        setSize(1100, 760);
+        setResizable(false);
+        setLocationRelativeTo(null); // Centrar en la pantalla
+        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+
+        // Crear un contenedor para los dos paneles usando BorderLayout
+        Container container = getContentPane();
+        container.setLayout(new BorderLayout());
+
+        // Agregar los paneles al contenedor
+        container.add(pnlCliente, BorderLayout.WEST);
+        container.add(pnlMain, BorderLayout.CENTER);
+        setVisible(true);
+    }
+
+    private void initPAdmin(String tilteApp) {
+        setTitle(tilteApp);
+        setSize(1100, 760);
+        setResizable(false);
+        setLocationRelativeTo(null); // Centrar en la pantalla
+        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+
+        // Crear un contenedor para los dos paneles usando BorderLayout
+        Container container = getContentPane();
+        container.setLayout(new BorderLayout());
+
+        // Agregar los paneles al contenedor
+        container.add(pnlAdmin, BorderLayout.WEST);
         container.add(pnlMain, BorderLayout.CENTER);
         setVisible(true);
     }
