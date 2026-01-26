@@ -23,7 +23,6 @@ import App.DesktopApp.CustomControl.PatLabel;
 import App.DesktopApp.CustomControl.PatTextBox;
 import BusinessLogic.FactoryBL;
 import DataAccess.DTOs.AvionDTO;
-
 import DataAccess.DAOs.AvionDAO;
 import Infrastructure.AppMSG;
 import Infrastructure.AppStyle;
@@ -73,7 +72,7 @@ public class PAvion extends JPanel implements ActionListener {
 
     private void showDataTable() throws Exception {
         String[] header = { "IdPT", "Serie", "N Asientos", "Estado" };
-        Object[][] data = new Object[regMax][5];
+        Object[][] data = new Object[regMax][4];
         int index = 0;
         for (AvionDTO d : blFactory.getAll()) {
             data[index][0] = d.getIdAvion();
@@ -127,7 +126,6 @@ public class PAvion extends JPanel implements ActionListener {
                     dtoAvion = new AvionDTO(txtSerie.getText().trim(), 1, "");
                 else
                     dtoAvion.setSerie(txtSerie.getText());
-                dtoAvion.setSerie(txtCantidadAsientos.getText());
 
                 if (!((isDTONull) ? blFactory.add(dtoAvion)
                         : blFactory.upd(dtoAvion)))
@@ -319,7 +317,7 @@ public class PAvion extends JPanel implements ActionListener {
         // gbc.fill = GridBagConstraints.HORIZONTAL;
         // add(pnlBtnRow, gbc);
 
-        gbc.gridy = 7;
+        gbc.gridy = 8;
         gbc.gridx = 0;
         gbc.gridwidth = 3;
         gbc.insets = new Insets(30, 0, 0, 0);

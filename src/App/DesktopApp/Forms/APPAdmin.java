@@ -20,6 +20,8 @@ import Infrastructure.AppMSG;
 public class APPAdmin extends JPanel {
     private final List<PatButton> menuItems = new ArrayList<>();
     private final JPanel buttonsPanel = new JPanel();
+    private PatButton btnTablaPaises;
+    private PatButton btnTablaPasajero;
     private PatButton btnTablaAviones;
     private PatButton btnVolver;
 
@@ -49,22 +51,20 @@ public class APPAdmin extends JPanel {
     private void initButtons() {
         PatButton btnRegistroVuelos = new PatButton("Registrar Vuelos");
         PatButton btnTabalaVuelos = new PatButton("Mostrar Vuelos");
-        PatButton btnTablaPasajeros = new PatButton("Pasajeros Registrados");
+        btnTablaPasajero = new PatButton("Pasajeros Registrados");
         PatButton btnTablaReservas = new PatButton("Reservas Registradas");
         btnTablaAviones = new PatButton("Aviones Registrados");
-        PatButton btnTablaPaises = new PatButton("Paises Registrados");
+        btnTablaPaises = new PatButton("Paises Registrados");
         btnVolver = new PatButton("Volver");
 
         ActionListener notImplemented = e -> AppMSG.showError("Ejecutado");
         btnRegistroVuelos.addActionListener(notImplemented);
         btnTabalaVuelos.addActionListener(notImplemented);
-        btnTablaPasajeros.addActionListener(notImplemented);
         btnTablaReservas.addActionListener(notImplemented);
-        btnTablaPaises.addActionListener(notImplemented);
 
         addMenuItem(btnRegistroVuelos);
         addMenuItem(btnTabalaVuelos);
-        addMenuItem(btnTablaPasajeros);
+        addMenuItem(btnTablaPasajero);
         addMenuItem(btnTablaReservas);
         addMenuItem(btnTablaAviones);
         addMenuItem(btnTablaPaises);
@@ -85,6 +85,14 @@ public class APPAdmin extends JPanel {
 
     public void addActionTablaAviones(ActionListener action) {
         btnTablaAviones.addActionListener(action);
+    }
+
+    public void addActionTablaPasajero(ActionListener action) {
+        btnTablaPasajero.addActionListener(action);
+    }
+
+    public void addActionTablaPaises(ActionListener action) {
+        btnTablaPaises.addActionListener(action);
     }
 
     public List<PatButton> getMenuItems() {

@@ -18,10 +18,10 @@ public class PasajeroDTO {
     public PasajeroDTO() {
     }
 
-    public PasajeroDTO(Integer idPasajero, Integer idSexo, String nombre, String apellido, String cedula,
+    public PasajeroDTO(Integer idSexo, String nombre, String apellido, String cedula,
             String uidRfid,
             String email, String fechaNacimiento, String descripcion) {
-        IdPasajero = idPasajero;
+        IdPasajero = 0;
         IdSexo = idSexo;
         Nombre = nombre;
         Apellido = apellido;

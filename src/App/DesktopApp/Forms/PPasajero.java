@@ -22,19 +22,19 @@ import App.DesktopApp.CustomControl.PatButton;
 import App.DesktopApp.CustomControl.PatLabel;
 import App.DesktopApp.CustomControl.PatTextBox;
 import BusinessLogic.FactoryBL;
-import DataAccess.DAOs.SexoDAO;
-import DataAccess.DTOs.SexoDTO;
+import DataAccess.DAOs.PasajeroDAO;
+import DataAccess.DTOs.PasajeroDTO;
 import Infrastructure.AppMSG;
 import Infrastructure.AppStyle;
 import Infrastructure.Tools.CMD;
 
-public class PPasajeros extends JPanel implements ActionListener {
-    private transient FactoryBL<SexoDTO> blFactory = new FactoryBL<>(SexoDAO.class);
-    private transient SexoDTO dtoSexo = new SexoDTO();
+public class PPasajero extends JPanel implements ActionListener {
+    private transient FactoryBL<PasajeroDTO> blFactory = new FactoryBL<>(PasajeroDAO.class);
+    private transient PasajeroDTO dtoPasajero = new PasajeroDTO();
     private Integer regAct = 0;
     private Integer regMax = 0;
 
-    public PPasajeros() {
+    public PPasajero() {
         try {
             initComponents();
 
@@ -57,26 +57,36 @@ public class PPasajeros extends JPanel implements ActionListener {
     }
 
     private void loadRowData() throws Exception {
-        regAct = blFactory.getMinReg("idSexo");
-        regMax = blFactory.getMaxReg("idSexo");
-        dtoSexo = blFactory.getBy(regAct);
+        regAct = blFactory.getMinReg("idPasajero");
+        regMax = blFactory.getMaxReg("idPasajero");
+        dtoPasajero = blFactory.getBy(regAct);
     }
 
     private void showRowData() {
-        boolean isDTONull = (dtoSexo == null || dtoSexo.getIdSexo() == null);
-        txtIdSexo.setText((isDTONull) ? " " : dtoSexo.getIdSexo().toString());
-        txtNombre.setText((isDTONull) ? " " : dtoSexo.getNombre());
+        boolean isDTONull = (dtoPasajero == null || dtoPasajero.getIdPasajero() == null);
+        txtIdPasajero.setText((isDTONull) ? " " : dtoPasajero.getIdPasajero().toString());
+        txtNombre.setText((isDTONull) ? " " : dtoPasajero.getNombre());
+        txtApellido.setText((isDTONull) ? " " : dtoPasajero.getApellido());
+        txtCedula.setText((isDTONull) ? " " : dtoPasajero.getCedula());
+        txtUidRfid.setText((isDTONull) ? " " : dtoPasajero.getUidRfid());
+        txtEmail.setText((isDTONull) ? " " : dtoPasajero.getEmail());
+        txtFechaNacimiento.setText((isDTONull) ? " " : dtoPasajero.getFechaNacimiento());
         lblTotalReg.setText(regAct.toString() + " de " + regMax);
     }
 
     private void showDataTable() throws Exception {
-        String[] header = { "IdPT", "Tipo", "Estado" };
-        Object[][] data = new Object[regMax][3];
+        String[] header = { "IdPT", "Nombre", "Apellido", "Cedula", "Uid-Rfid", "Email", "FechaNcimiento", "Estado" };
+        Object[][] data = new Object[regMax][8];
         int index = 0;
-        for (SexoDTO d : blFactory.getAll()) {
-            data[index][0] = d.getIdSexo();
+        for (PasajeroDTO d : blFactory.getAll()) {
+            data[index][0] = d.getIdPasajero();
             data[index][1] = d.getNombre();
-            data[index][2] = d.getEstado();
+            data[index][2] = d.getApellido();
+            data[index][3] = d.getCedula();
+            data[index][4] = d.getUidRfid();
+            data[index][5] = d.getEmail();
+            data[index][6] = d.getFechaNacimiento();
+            data[index][7] = d.getEstado();
             index++;
         }
 
@@ -100,7 +110,7 @@ public class PPasajeros extends JPanel implements ActionListener {
                     String strID = table.getModel().getValueAt(row, 0).toString();
                     regAct = Integer.parseInt(strID);
                     try {
-                        dtoSexo = blFactory.getBy(regAct);
+                        dtoPasajero = blFactory.getBy(regAct);
                         showRowData();
                     } catch (Exception f) {
                         System.out.println("");
@@ -112,21 +122,23 @@ public class PPasajeros extends JPanel implements ActionListener {
     }
 
     private void btnNuevoClick() {
-        dtoSexo = null;
+        dtoPasajero = null;
         showRowData();
     }
 
     private void btnGuardarClick() {
-        boolean isDTONull = (dtoSexo == null);
+        boolean isDTONull = (dtoPasajero == null);
         try {
             if (AppMSG.showConfirmYesNo("¿Seguro que desea " + ((isDTONull) ? "AGREGAR ?" : "ACTUALIZAR ?"))) {
                 if (isDTONull)
-                    dtoSexo = new SexoDTO(txtNombre.getText().trim(), "");
+                    dtoPasajero = new PasajeroDTO(1, txtNombre.getText().trim(), txtApellido.getText().trim(),
+                            txtCedula.getText().trim(), txtUidRfid.getText().trim(), txtEmail.getText().trim(),
+                            txtFechaNacimiento.getText().trim(), "");
                 else
-                    dtoSexo.setNombre(txtNombre.getText());
+                    dtoPasajero.setNombre(txtNombre.getText());
 
-                if (!((isDTONull) ? blFactory.add(dtoSexo)
-                        : blFactory.upd(dtoSexo)))
+                if (!((isDTONull) ? blFactory.add(dtoPasajero)
+                        : blFactory.upd(dtoPasajero)))
                     throw new Exception("Error al almacenar el registo...");
 
                 loadRowData();
@@ -142,7 +154,7 @@ public class PPasajeros extends JPanel implements ActionListener {
         try {
             if (AppMSG.showConfirmYesNo("Seguro que desea Eliminar?")) {
 
-                if (!blFactory.del(dtoSexo.getIdSexo()))
+                if (!blFactory.del(dtoPasajero.getIdPasajero()))
                     throw new Exception("Error al eliminar...!");
 
                 loadRowData();
@@ -156,7 +168,7 @@ public class PPasajeros extends JPanel implements ActionListener {
 
     private void btnCancelarClick() {
         try {
-            if (dtoSexo == null)
+            if (dtoPasajero == null)
                 loadRowData();
             showRowData();
         } catch (Exception ex) {
@@ -175,7 +187,7 @@ public class PPasajeros extends JPanel implements ActionListener {
         if (e.getSource() == btnRowFin)
             regAct = regMax;
         try {
-            dtoSexo = blFactory.getBy(regAct);
+            dtoPasajero = blFactory.getBy(regAct);
             showRowData();
         } catch (Exception ex) {
             CMD.printlnError(ex.toString());
@@ -185,13 +197,23 @@ public class PPasajeros extends JPanel implements ActionListener {
     /************************
      * FormDesing : pat_mic
      ************************/
-    int tbAncho = 550, tbAlto = 150; // tabla de datos
-    private PatLabel lblTitulo = new PatLabel("TIPO DE SEXO"),
-            lblIdSexo = new PatLabel(" Código Sexo :"),
-            lblNombre = new PatLabel("*Tipo de Sexo:"),
+    int tbAncho = 550, tbAlto = 170; // tabla de datos
+    private PatLabel lblTitulo = new PatLabel("Pasajero"),
+            lblIdPasajero = new PatLabel(" Código Pasajero :"),
+            lblNombre = new PatLabel("*Nombre:"),
+            lblApellido = new PatLabel("*Apellido:"),
+            lblCedula = new PatLabel("*Cedula:"),
+            lblUidRfid = new PatLabel("*UidRfid"),
+            lblEmail = new PatLabel("*Email"),
+            lblFechaNacimiento = new PatLabel("*FechaNacimiento"),
             lblTotalReg = new PatLabel(" 0 de 0 ");
-    private PatTextBox txtIdSexo = new PatTextBox(),
-            txtNombre = new PatTextBox();
+    private PatTextBox txtIdPasajero = new PatTextBox(),
+            txtNombre = new PatTextBox(),
+            txtApellido = new PatTextBox(),
+            txtCedula = new PatTextBox(),
+            txtUidRfid = new PatTextBox(),
+            txtEmail = new PatTextBox(),
+            txtFechaNacimiento = new PatTextBox();
     private PatButton btnPageIni = new PatButton(" |< "),
             btnPageAnt = new PatButton(" << "),
             btnPageSig = new PatButton(" >> "),
@@ -215,7 +237,7 @@ public class PPasajeros extends JPanel implements ActionListener {
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
 
-        txtIdSexo.setEnabled(false);
+        txtIdPasajero.setEnabled(false);
 
         pnlBtnPage.add(btnPageIni);
         pnlBtnPage.add(btnPageAnt);
@@ -282,12 +304,12 @@ public class PPasajeros extends JPanel implements ActionListener {
 
         gbc.gridy = 5;
         gbc.gridx = 0;
-        add(lblIdSexo, gbc);
+        add(lblIdPasajero, gbc);
         gbc.gridy = 5;
         gbc.gridx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.gridwidth = GridBagConstraints.REMAINDER; // Indica que este componente ocupa toda la fila
-        add(txtIdSexo, gbc);
+        add(txtIdPasajero, gbc);
 
         gbc.gridy = 6;
         gbc.gridx = 0;
@@ -298,13 +320,58 @@ public class PPasajeros extends JPanel implements ActionListener {
         gbc.gridwidth = GridBagConstraints.REMAINDER; // Indica que este componente ocupa toda la fila
         add(txtNombre, gbc);
 
+        gbc.gridy = 7;
+        gbc.gridx = 0;
+        add(lblApellido, gbc);
+        gbc.gridy = 7;
+        gbc.gridx = 1;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.gridwidth = GridBagConstraints.REMAINDER; // Indica que este componente ocupa toda la fila
+        add(txtApellido, gbc);
+
+        gbc.gridy = 8;
+        gbc.gridx = 0;
+        add(lblCedula, gbc);
+        gbc.gridy = 8;
+        gbc.gridx = 1;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.gridwidth = GridBagConstraints.REMAINDER; // Indica que este componente ocupa toda la fila
+        add(txtCedula, gbc);
+
+        gbc.gridy = 9;
+        gbc.gridx = 0;
+        add(lblUidRfid, gbc);
+        gbc.gridy = 9;
+        gbc.gridx = 1;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.gridwidth = GridBagConstraints.REMAINDER; // Indica que este componente ocupa toda la fila
+        add(txtUidRfid, gbc);
+
+        gbc.gridy = 10;
+        gbc.gridx = 0;
+        add(lblEmail, gbc);
+        gbc.gridy = 10;
+        gbc.gridx = 1;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.gridwidth = GridBagConstraints.REMAINDER; // Indica que este componente ocupa toda la fila
+        add(txtEmail, gbc);
+
+        gbc.gridy = 11;
+        gbc.gridx = 0;
+        add(lblFechaNacimiento, gbc);
+        gbc.gridy = 11;
+        gbc.gridx = 1;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.gridwidth = GridBagConstraints.REMAINDER; // Indica que este componente ocupa toda la fila
+        add(txtFechaNacimiento, gbc);
+
         // gbc.gridy = 7;
         // gbc.gridx = 1;
         // gbc.gridwidth = 2;
         // gbc.fill = GridBagConstraints.HORIZONTAL;
         // add(pnlBtnRow, gbc);
 
-        gbc.gridy = 7;
+        gbc.gridy = 12;
         gbc.gridx = 0;
         gbc.gridwidth = 3;
         gbc.insets = new Insets(30, 0, 0, 0);

@@ -37,6 +37,8 @@ public class AppStart extends JFrame {
         pnlClient.addActionVolver(e -> setWestPanel(pnlMenu));
         pnlAdmin.addActionVolver(e -> setWestPanel(pnlMenu));
         pnlAdmin.addActionTablaAviones(e -> setPanel(new PAvion()));
+        pnlAdmin.addActionTablaPasajero(e -> setPanel(new PPasajero()));
+        pnlAdmin.addActionTablaPaises(e -> setPanel(new PPaises()));
     }
 
     private void setPanel(JPanel formularioPanel) {
