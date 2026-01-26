@@ -40,6 +40,7 @@ public class AppStart extends JFrame {
         pnlAdmin.addActionTablaPasajero(e -> setPanel(new PPasajero()));
         pnlAdmin.addActionTablaPaisDestino(e -> setPanel(new PPaisDestino()));
         pnlAdmin.addActionTablaPaisOrigen(e -> setPanel(new PPaisOrigen()));
+        pnlAdmin.addActionTablaVuelos(e -> setPanel(new PVuelos()));
     }
 
     private void setPanel(JPanel formularioPanel) {

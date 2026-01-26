@@ -89,6 +89,8 @@ CREATE TABLE
         IdPaisOrigen INTEGER NOT NULL REFERENCES PaisOrigen (IdPaisOrigen),
         IdPaisDestino INTEGER NOT NULL REFERENCES PaisDestino (IdPaisDestino),
         IdAvion INTEGER NOT NULL REFERENCES Avion (IdAvion),
+        FechaVuelo DATETIME NOT NULL,
+        HoraVuelo TIME NOT NULL,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
         FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
         FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
