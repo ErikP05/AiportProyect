@@ -2,6 +2,8 @@ package BusinessLogic;
 
 import java.util.List;
 
+import BusinessLogic.Entities.Pasajeroimp;
+import BusinessLogic.Interfaces.IPasajeroService;
 import BusinessLogic.Entities.CheckInServiceimp;
 import BusinessLogic.Interfaces.ICheckInService;
 import DataAccess.DAOs.AsientoDAO;
@@ -35,23 +37,42 @@ public class FactoryBL<T> {
         return new CheckInServiceimp(rfidDAO, reservaDAO, vueloDAO, asientoDAO);
     }
 
+    public IPasajeroService createPasajeroService() throws AppException {
+        return new Pasajeroimp();
+    }
+
     public List<T> getAll() throws AppException {
+        if (oDAO == null) {
+            throw new AppException("DAO no inicializado");
+        }
         return oDAO.readAll();
     }
 
     public T getBy(Integer id) throws AppException {
+        if (oDAO == null) {
+            throw new AppException("DAO no inicializado");
+        }
         return oDAO.readBy(id);
     }
 
     public boolean add(T oT) throws AppException {
+        if (oDAO == null) {
+            throw new AppException("DAO no inicializado");
+        }
         return oDAO.create(oT);
     }
 
     public boolean upd(T oT) throws AppException {
+        if (oDAO == null) {
+            throw new AppException("DAO no inicializado");
+        }
         return oDAO.update(oT);
     }
 
     public boolean del(Integer id) throws AppException {
+        if (oDAO == null) {
+            throw new AppException("DAO no inicializado");
+        }
         return oDAO.delete(id);
     }
 

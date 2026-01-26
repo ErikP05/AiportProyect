@@ -30,7 +30,7 @@ import Infrastructure.Tools.CMD;
 
 public class PPaisOrigen extends JPanel implements ActionListener {
     private transient FactoryBL<PaisOrigenDTO> blFactory = new FactoryBL<>(PaisOrigenDAO.class);
-    private transient PaisOrigenDTO dtoPaisO = new PaisOrigenDTO();
+    private transient PaisOrigenDTO dtoPais = new PaisOrigenDTO();
 
     private Integer regAct = 0;
     private Integer regMax = 0;
@@ -60,13 +60,13 @@ public class PPaisOrigen extends JPanel implements ActionListener {
     private void loadRowData() throws Exception {
         regAct = blFactory.getMinReg("idPaisOrigen");
         regMax = blFactory.getMaxReg("idPaisOrigen");
-        dtoPaisO = blFactory.getBy(regAct);
+        dtoPais = blFactory.getBy(regAct);
     }
 
     private void showRowData() {
-        boolean isDTONull = (dtoPaisO == null || dtoPaisO.getIdPaisOrigen() == null);
-        txtIdPais.setText((isDTONull) ? " " : dtoPaisO.getIdPaisOrigen().toString());
-        txtNombre.setText((isDTONull) ? " " : dtoPaisO.getNombre());
+        boolean isDTONull = (dtoPais == null || dtoPais.getIdPaisOrigen() == null);
+        txtIdPais.setText((isDTONull) ? " " : dtoPais.getIdPaisOrigen().toString());
+        txtNombre.setText((isDTONull) ? " " : dtoPais.getNombre());
         lblTotalReg.setText(regAct.toString() + " de " + regMax);
     }
 
@@ -101,7 +101,7 @@ public class PPaisOrigen extends JPanel implements ActionListener {
                     String strID = table.getModel().getValueAt(row, 0).toString();
                     regAct = Integer.parseInt(strID);
                     try {
-                        dtoPaisO = blFactory.getBy(regAct);
+                        dtoPais = blFactory.getBy(regAct);
                         showRowData();
                     } catch (Exception f) {
                         System.out.println("");
@@ -113,21 +113,21 @@ public class PPaisOrigen extends JPanel implements ActionListener {
     }
 
     private void btnNuevoClick() {
-        dtoPaisO = null;
+        dtoPais = null;
         showRowData();
     }
 
     private void btnGuardarClick() {
-        boolean isDTONull = (dtoPaisO == null);
+        boolean isDTONull = (dtoPais == null);
         try {
             if (AppMSG.showConfirmYesNo("¿Seguro que desea " + ((isDTONull) ? "AGREGAR ?" : "ACTUALIZAR ?"))) {
                 if (isDTONull)
-                    dtoPaisO = new PaisOrigenDTO(txtNombre.getText().trim());
+                    dtoPais = new PaisOrigenDTO(txtNombre.getText().trim());
                 else
-                    dtoPaisO.setNombre(txtNombre.getText());
+                    dtoPais.setNombre(txtNombre.getText());
 
-                if (!((isDTONull) ? blFactory.add(dtoPaisO)
-                        : blFactory.upd(dtoPaisO)))
+                if (!((isDTONull) ? blFactory.add(dtoPais)
+                        : blFactory.upd(dtoPais)))
                     throw new Exception("Error al almacenar el registo...");
 
                 loadRowData();
@@ -143,7 +143,7 @@ public class PPaisOrigen extends JPanel implements ActionListener {
         try {
             if (AppMSG.showConfirmYesNo("Seguro que desea Eliminar?")) {
 
-                if (!blFactory.del(dtoPaisO.getIdPaisOrigen()))
+                if (!blFactory.del(dtoPais.getIdPaisOrigen()))
                     throw new Exception("Error al eliminar...!");
 
                 loadRowData();
@@ -157,7 +157,7 @@ public class PPaisOrigen extends JPanel implements ActionListener {
 
     private void btnCancelarClick() {
         try {
-            if (dtoPaisO == null)
+            if (dtoPais == null)
                 loadRowData();
             showRowData();
         } catch (Exception ex) {
@@ -176,7 +176,7 @@ public class PPaisOrigen extends JPanel implements ActionListener {
         if (e.getSource() == btnRowFin)
             regAct = regMax;
         try {
-            dtoPaisO = blFactory.getBy(regAct);
+            dtoPais = blFactory.getBy(regAct);
             showRowData();
         } catch (Exception ex) {
             CMD.printlnError(ex.toString());
@@ -187,7 +187,7 @@ public class PPaisOrigen extends JPanel implements ActionListener {
      * FormDesing : pat_mic
      ************************/
     int tbAncho = 550, tbAlto = 150; // tabla de datos
-    private PatLabel lblTitulo = new PatLabel("Paises Origen"),
+    private PatLabel lblTitulo = new PatLabel("Pais"),
             lblIdPais = new PatLabel(" Código País :"),
             lblNombre = new PatLabel("*Nombre País:"),
             lblTotalReg = new PatLabel(" 0 de 0 ");

@@ -30,7 +30,7 @@ import Infrastructure.Tools.CMD;
 
 public class PPaisDestino extends JPanel implements ActionListener {
     private transient FactoryBL<PaisDestinoDTO> blFactory = new FactoryBL<>(PaisDestinoDAO.class);
-    private transient PaisDestinoDTO dtoPaisD = new PaisDestinoDTO();
+    private transient PaisDestinoDTO dtoPais = new PaisDestinoDTO();
 
     private Integer regAct = 0;
     private Integer regMax = 0;
@@ -60,13 +60,13 @@ public class PPaisDestino extends JPanel implements ActionListener {
     private void loadRowData() throws Exception {
         regAct = blFactory.getMinReg("idPaisDestino");
         regMax = blFactory.getMaxReg("idPaisDestino");
-        dtoPaisD = blFactory.getBy(regAct);
+        dtoPais = blFactory.getBy(regAct);
     }
 
     private void showRowData() {
-        boolean isDTONull = (dtoPaisD == null || dtoPaisD.getIdPaisDestino() == null);
-        txtIdPais.setText((isDTONull) ? " " : dtoPaisD.getIdPaisDestino().toString());
-        txtNombre.setText((isDTONull) ? " " : dtoPaisD.getNombre());
+        boolean isDTONull = (dtoPais == null || dtoPais.getIdPaisDestino() == null);
+        txtIdPais.setText((isDTONull) ? " " : dtoPais.getIdPaisDestino().toString());
+        txtNombre.setText((isDTONull) ? " " : dtoPais.getNombre());
         lblTotalReg.setText(regAct.toString() + " de " + regMax);
     }
 
@@ -101,7 +101,7 @@ public class PPaisDestino extends JPanel implements ActionListener {
                     String strID = table.getModel().getValueAt(row, 0).toString();
                     regAct = Integer.parseInt(strID);
                     try {
-                        dtoPaisD = blFactory.getBy(regAct);
+                        dtoPais = blFactory.getBy(regAct);
                         showRowData();
                     } catch (Exception f) {
                         System.out.println("");
@@ -113,21 +113,21 @@ public class PPaisDestino extends JPanel implements ActionListener {
     }
 
     private void btnNuevoClick() {
-        dtoPaisD = null;
+        dtoPais = null;
         showRowData();
     }
 
     private void btnGuardarClick() {
-        boolean isDTONull = (dtoPaisD == null);
+        boolean isDTONull = (dtoPais == null);
         try {
             if (AppMSG.showConfirmYesNo("¿Seguro que desea " + ((isDTONull) ? "AGREGAR ?" : "ACTUALIZAR ?"))) {
                 if (isDTONull)
-                    dtoPaisD = new PaisDestinoDTO(txtNombre.getText().trim());
+                    dtoPais = new PaisDestinoDTO(txtNombre.getText().trim());
                 else
-                    dtoPaisD.setNombre(txtNombre.getText());
+                    dtoPais.setNombre(txtNombre.getText());
 
-                if (!((isDTONull) ? blFactory.add(dtoPaisD)
-                        : blFactory.upd(dtoPaisD)))
+                if (!((isDTONull) ? blFactory.add(dtoPais)
+                        : blFactory.upd(dtoPais)))
                     throw new Exception("Error al almacenar el registo...");
 
                 loadRowData();
@@ -143,7 +143,7 @@ public class PPaisDestino extends JPanel implements ActionListener {
         try {
             if (AppMSG.showConfirmYesNo("Seguro que desea Eliminar?")) {
 
-                if (!blFactory.del(dtoPaisD.getIdPaisDestino()))
+                if (!blFactory.del(dtoPais.getIdPaisDestino()))
                     throw new Exception("Error al eliminar...!");
 
                 loadRowData();
@@ -157,7 +157,7 @@ public class PPaisDestino extends JPanel implements ActionListener {
 
     private void btnCancelarClick() {
         try {
-            if (dtoPaisD == null)
+            if (dtoPais == null)
                 loadRowData();
             showRowData();
         } catch (Exception ex) {
@@ -176,7 +176,7 @@ public class PPaisDestino extends JPanel implements ActionListener {
         if (e.getSource() == btnRowFin)
             regAct = regMax;
         try {
-            dtoPaisD = blFactory.getBy(regAct);
+            dtoPais = blFactory.getBy(regAct);
             showRowData();
         } catch (Exception ex) {
             CMD.printlnError(ex.toString());

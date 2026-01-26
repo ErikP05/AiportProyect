@@ -20,8 +20,9 @@ import Infrastructure.AppMSG;
 public class APPAdmin extends JPanel {
     private final List<PatButton> menuItems = new ArrayList<>();
     private final JPanel buttonsPanel = new JPanel();
-    private PatButton btnTablaPaisOrigen;
+    private PatButton btnTabalaVuelos;
     private PatButton btnTablaPaisDestino;
+    private PatButton btnTablaPaisOrigen;
     private PatButton btnTablaPasajero;
     private PatButton btnTablaAviones;
     private PatButton btnVolver;
@@ -51,7 +52,7 @@ public class APPAdmin extends JPanel {
 
     private void initButtons() {
         PatButton btnRegistroVuelos = new PatButton("Registrar Vuelos");
-        PatButton btnTabalaVuelos = new PatButton("Mostrar Vuelos");
+        btnTabalaVuelos = new PatButton("Mostrar Vuelos");
         btnTablaPasajero = new PatButton("Pasajeros Registrados");
         PatButton btnTablaReservas = new PatButton("Reservas Registradas");
         btnTablaAviones = new PatButton("Aviones Registrados");
@@ -61,7 +62,6 @@ public class APPAdmin extends JPanel {
 
         ActionListener notImplemented = e -> AppMSG.showError("Ejecutado");
         btnRegistroVuelos.addActionListener(notImplemented);
-        btnTabalaVuelos.addActionListener(notImplemented);
         btnTablaReservas.addActionListener(notImplemented);
 
         addMenuItem(btnRegistroVuelos);
@@ -100,6 +100,10 @@ public class APPAdmin extends JPanel {
 
     public void addActionTablaPaisOrigen(ActionListener action) {
         btnTablaPaisOrigen.addActionListener(action);
+    }
+
+    public void addActionTablaVuelos(ActionListener action) {
+        btnTabalaVuelos.addActionListener(action);
     }
 
     public List<PatButton> getMenuItems() {

@@ -5,7 +5,7 @@ import BusinessLogic.Interfaces.IValidacion;
 public class ValidacionService implements IValidacion {
 	@Override
 	public boolean validarEmail(String email) {
-		// Lógica simple de validación de email
+		// git ade validación de email
 		return email != null && email.contains("@") && email.contains(".");
 	}
 

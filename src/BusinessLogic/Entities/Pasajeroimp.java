@@ -23,8 +23,7 @@ public class Pasajeroimp implements IPasajeroService {
 		if (pasajeroDAO.readByCedula(cedula) != null) {
 			throw new AppException("La cédula ya está registrada: " + cedula);
 		}
-		PasajeroDTO pasajero = new PasajeroDTO(idSexo, nombre, apellido, cedula, uidRfid, email,
-				fechaNacimiento);
+		PasajeroDTO pasajero = new PasajeroDTO(idSexo, nombre, apellido, cedula, uidRfid, email, fechaNacimiento);
 		return pasajeroDAO.create(pasajero);
 	}
 

@@ -1,11 +1,11 @@
 
 package BusinessLogic.Entities;
-
 import BusinessLogic.Interfaces.ICheckInService;
 import DataAccess.DAOs.RFIDDAO;
 import DataAccess.DAOs.ReservaDAO;
 import DataAccess.DAOs.VueloDAO;
 import DataAccess.DAOs.AsientoDAO;
+
 
 public class CheckInServiceimp implements ICheckInService {
 	private final RFIDDAO rfidDAO;
@@ -14,22 +14,22 @@ public class CheckInServiceimp implements ICheckInService {
 	private final AsientoDAO asientoDAO;
 
 	public RFIDDAO getRfidDAO() {
-		return rfidDAO;
-	}
+        return rfidDAO;
+    }
 
-	public ReservaDAO getReservaDAO() {
-		return reservaDAO;
-	}
+    public ReservaDAO getReservaDAO() {
+        return reservaDAO;
+    }
 
-	public VueloDAO getVueloDAO() {
-		return vueloDAO;
-	}
+    public VueloDAO getVueloDAO() {
+        return vueloDAO;
+    }
 
-	public AsientoDAO getAsientoDAO() {
-		return asientoDAO;
-	}
+    public AsientoDAO getAsientoDAO() {
+        return asientoDAO;
+    }
 
-	public CheckInServiceimp(RFIDDAO rfidDAO, ReservaDAO reservaDAO, VueloDAO vueloDAO, AsientoDAO asientoDAO) {
+    public CheckInServiceimp(RFIDDAO rfidDAO, ReservaDAO reservaDAO, VueloDAO vueloDAO, AsientoDAO asientoDAO) {
 		this.rfidDAO = rfidDAO;
 		this.reservaDAO = reservaDAO;
 		this.vueloDAO = vueloDAO;
@@ -40,8 +40,7 @@ public class CheckInServiceimp implements ICheckInService {
 	public boolean realizarCheckIn(int idReserva, String uidRfid) throws Exception {
 		// 1. Buscar la reserva
 		var reserva = reservaDAO.readBy(idReserva);
-		if (reserva == null)
-			return false;
+		if (reserva == null) return false;
 		// 2. Validar que el UID RFID coincida con el pasajero de la reserva
 		// (Aquí deberías consultar el DAO de pasajero, pero se asume validación simple)
 		// 3. Cambiar estado de check-in

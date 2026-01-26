@@ -75,7 +75,7 @@ CREATE TABLE
         Nombre VARCHAR(20) NOT NULL,
         Apellido VARCHAR(20) NOT NULL,
         Cedula VARCHAR(20) NOT NULL UNIQUE,
-        UidRfid VARCHAR(50) NOT NULL UNIQUE,
+        UidRfid VARCHAR(30) NOT NULL UNIQUE,
         Email VARCHAR(30) NOT NULL,
         FechaNacimiento DATETIME NOT NULL,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
@@ -89,6 +89,8 @@ CREATE TABLE
         IdPaisOrigen INTEGER NOT NULL REFERENCES PaisOrigen (IdPaisOrigen),
         IdPaisDestino INTEGER NOT NULL REFERENCES PaisDestino (IdPaisDestino),
         IdAvion INTEGER NOT NULL REFERENCES Avion (IdAvion),
+        FechaVuelo DATETIME NOT NULL,
+        HoraVuelo TIME NOT NULL,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
         FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
         FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
