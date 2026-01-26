@@ -187,7 +187,7 @@ public class PPaises extends JPanel implements ActionListener {
      * FormDesing : pat_mic
      ************************/
     int tbAncho = 550, tbAlto = 150; // tabla de datos
-    private PatLabel lblTitulo = new PatLabel("Pais Destino"),
+    private PatLabel lblTitulo = new PatLabel("Pais"),
             lblIdPais = new PatLabel(" Código País :"),
             lblNombre = new PatLabel("*Nombre País:"),
             lblTotalReg = new PatLabel(" 0 de 0 ");
