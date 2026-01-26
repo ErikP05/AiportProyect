@@ -122,7 +122,7 @@ public class PPaises extends JPanel implements ActionListener {
         try {
             if (AppMSG.showConfirmYesNo("¿Seguro que desea " + ((isDTONull) ? "AGREGAR ?" : "ACTUALIZAR ?"))) {
                 if (isDTONull)
-                    dtoPais = new PaisDestinoDTO();
+                    dtoPais = new PaisDestinoDTO(txtNombre.getText().trim());
                 else
                     dtoPais.setNombre(txtNombre.getText());
 

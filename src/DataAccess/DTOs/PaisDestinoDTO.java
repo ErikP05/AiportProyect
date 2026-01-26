@@ -10,8 +10,8 @@ public class PaisDestinoDTO {
     public PaisDestinoDTO() {
     }
 
-    public PaisDestinoDTO(Integer idPaisDestino, String nombre) {
-        IdPaisDestino = idPaisDestino;
+    public PaisDestinoDTO(String nombre) {
+        IdPaisDestino = 0;
         Nombre = nombre;
     }
 
