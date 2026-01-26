@@ -1,15 +1,19 @@
 -- database: ..\DataBase\AirPort.Sqlite
-DROP TABLE IF EXISTS Reserva;
-
-DROP TABLE IF EXISTS Vuelo;
-
-DROP TABLE IF EXISTS Pasajero;
-
-DROP TABLE IF EXISTS PaisOrigen;
+DROP TABLE IF EXISTS Sexo;
 
 DROP TABLE IF EXISTS Avion;
 
-DROP TABLE IF EXISTS Sexo;
+DROP TABLE IF EXISTS Pais;
+
+DROP TABLE IF EXISTS PaisOrigen;
+
+DROP TABLE IF EXISTS PaisDestino;
+
+DROP TABLE IF EXISTS Pasajero;
+
+DROP TABLE IF EXISTS Vuelo;
+
+DROP TABLE IF EXISTS Reserva;
 
 CREATE TABLE
     Sexo (
@@ -17,8 +21,8 @@ CREATE TABLE
         Nombre VARCHAR(15) NOT NULL UNIQUE,
         Descripcion VARCHAR(100) NULL,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
 CREATE TABLE
@@ -27,17 +31,32 @@ CREATE TABLE
         Serie VARCHAR(15) NOT NULL UNIQUE,
         CantidadAsientos INTEGER NOT NULL,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
+CREATE TABLE IF NOT EXISTS
+    Pais (
+        IdPais INTEGER PRIMARY KEY AUTOINCREMENT,
+        Nombre TEXT NOT NULL UNIQUE,
+        iso2 TEXT UNIQUE,
+        iso3 TEXT UNIQUE
+    );
+
+ALTER TABLE Vuelo
+ADD COLUMN IdPaisOrigen INTEGER;
+
+ALTER TABLE Vuelo
+ADD COLUMN IdPaisDestino INTEGER;
+
+-- y agregar FOREIGN KEY a Pais(id)
 CREATE TABLE
     PaisOrigen (
         IdPaisOrigen INTEGER PRIMARY KEY AUTOINCREMENT,
         Nombre VARCHAR(15) NOT NULL UNIQUE,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
 CREATE TABLE
@@ -45,8 +64,8 @@ CREATE TABLE
         IdPaisDestino INTEGER PRIMARY KEY AUTOINCREMENT,
         Nombre VARCHAR(15) NOT NULL UNIQUE,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
 CREATE TABLE
@@ -56,12 +75,12 @@ CREATE TABLE
         Nombre VARCHAR(20) NOT NULL,
         Apellido VARCHAR(20) NOT NULL,
         Cedula VARCHAR(20) NOT NULL UNIQUE,
-        UidRfid VARCHAR(30) NOT NULL UNIQUE,
+        UidRfid VARCHAR(50) NOT NULL UNIQUE,
         Email VARCHAR(30) NOT NULL,
         FechaNacimiento DATETIME NOT NULL,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
 CREATE TABLE
@@ -71,8 +90,8 @@ CREATE TABLE
         IdPaisDestino INTEGER NOT NULL REFERENCES PaisDestino (IdPaisDestino),
         IdAvion INTEGER NOT NULL REFERENCES Avion (IdAvion),
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
 CREATE TABLE
@@ -83,34 +102,92 @@ CREATE TABLE
         EstadoCheckin VARCHAR(1) NOT NULL DEFAULT 'F',
         Asiento VARCHAR(2) NOT NULL,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
-INSERT INTO Sexo (Nombre, Descripcion) VALUES
-                 ('Masculino', 'Sexo Masculino'),
-                 ('Femenino', 'Sexo Femenino'),
-                 ('Asexual', 'Sexo Asexual');
+-- Relación del tag con el pasajero
+CREATE TABLE IF NOT EXISTS
+    RFIDTag (
+        IdRFIDTag INTEGER PRIMARY KEY AUTOINCREMENT,
+        IdPasajero INTEGER NOT NULL REFERENCES Pasajero (IdPasajero),
+        Estado VARCHAR(1) NOT NULL DEFAULT 'A',
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
+    );
 
-INSERT INTO PaisOrigen (Nombre) VALUES
+-- Auditoría del proceso (opcional pero recomendable)
+CREATE TABLE IF NOT EXISTS
+    CheckInLog (
+        IdCheckInLog INTEGER PRIMARY KEY AUTOINCREMENT,
+        IdRFIDTag TEXT NOT NULL,
+        IdPasajero INTEGER,
+        IdVuelo INTEGER,
+        ResultadoCode TEXT NOT NULL, -- OK, TAG_UNASSIGNED, INVALID_FLIGHT, etc.
+        Mensaje TEXT,
+        Estado VARCHAR(1) NOT NULL DEFAULT 'A',
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
+    );
+
+INSERT INTO
+    Sexo (Nombre, Descripcion)
+VALUES
+    ('Masculino', 'Sexo Masculino'),
+    ('Femenino', 'Sexo Femenino'),
+    ('Asexual', 'Sexo Asexual');
+
+INSERT INTO
+    PaisOrigen (Nombre)
+VALUES
     ('USA'),
     ('Canada'),
     ('Mexico'),
     ('UK'),
     ('France');
 
-INSERT INTO PaisDestino (Nombre) VALUES
+INSERT INTO
+    PaisDestino (Nombre)
+VALUES
     ('USA'),
     ('Canada'),
     ('Mexico'),
     ('UK'),
     ('France');
 
-INSERT INTO Avion (Serie, CantidadAsientos) VALUES
+INSERT INTO
+    Avion (Serie, CantidadAsientos)
+VALUES
     ('A320', 180),
     ('B737', 160),
     ('E190', 100);
 
-
-
--- End of Script
+INSERT INTO
+    Pasajero (
+        IdSexo,
+        Nombre,
+        Apellido,
+        Cedula,
+        UidRfid,
+        Email,
+        FechaNacimiento
+    )
+VALUES
+    (
+        1,
+        'John',
+        'Doe',
+        '123456789',
+        'RFID123456',
+        '',
+        '1990-01-01'
+    ),
+    (
+        2,
+        'Jane',
+        'Smith',
+        '987654321',
+        'RFID654321',
+        '',
+        '1992-02-02'
+    );

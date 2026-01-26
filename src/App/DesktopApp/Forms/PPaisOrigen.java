@@ -22,20 +22,20 @@ import App.DesktopApp.CustomControl.PatButton;
 import App.DesktopApp.CustomControl.PatLabel;
 import App.DesktopApp.CustomControl.PatTextBox;
 import BusinessLogic.FactoryBL;
-import DataAccess.DAOs.PaisDestinoDAO;
-import DataAccess.DTOs.PaisDestinoDTO;
+import DataAccess.DAOs.PaisOrigenDAO;
+import DataAccess.DTOs.PaisOrigenDTO;
 import Infrastructure.AppMSG;
 import Infrastructure.AppStyle;
 import Infrastructure.Tools.CMD;
 
-public class PPaises extends JPanel implements ActionListener {
-    private transient FactoryBL<PaisDestinoDTO> blFactory = new FactoryBL<>(PaisDestinoDAO.class);
-    private transient PaisDestinoDTO dtoPais = new PaisDestinoDTO();
+public class PPaisOrigen extends JPanel implements ActionListener {
+    private transient FactoryBL<PaisOrigenDTO> blFactory = new FactoryBL<>(PaisOrigenDAO.class);
+    private transient PaisOrigenDTO dtoPaisO = new PaisOrigenDTO();
 
     private Integer regAct = 0;
     private Integer regMax = 0;
 
-    public PPaises() {
+    public PPaisOrigen() {
         try {
             initComponents();
 
@@ -58,15 +58,15 @@ public class PPaises extends JPanel implements ActionListener {
     }
 
     private void loadRowData() throws Exception {
-        regAct = blFactory.getMinReg("idPaisDestino");
-        regMax = blFactory.getMaxReg("idPaisDestino");
-        dtoPais = blFactory.getBy(regAct);
+        regAct = blFactory.getMinReg("idPaisOrigen");
+        regMax = blFactory.getMaxReg("idPaisOrigen");
+        dtoPaisO = blFactory.getBy(regAct);
     }
 
     private void showRowData() {
-        boolean isDTONull = (dtoPais == null || dtoPais.getIdPaisDestino() == null);
-        txtIdPais.setText((isDTONull) ? " " : dtoPais.getIdPaisDestino().toString());
-        txtNombre.setText((isDTONull) ? " " : dtoPais.getNombre());
+        boolean isDTONull = (dtoPaisO == null || dtoPaisO.getIdPaisOrigen() == null);
+        txtIdPais.setText((isDTONull) ? " " : dtoPaisO.getIdPaisOrigen().toString());
+        txtNombre.setText((isDTONull) ? " " : dtoPaisO.getNombre());
         lblTotalReg.setText(regAct.toString() + " de " + regMax);
     }
 
@@ -74,8 +74,8 @@ public class PPaises extends JPanel implements ActionListener {
         String[] header = { "IdPais", "Nombre País", "Estado" };
         Object[][] data = new Object[regMax][3];
         int index = 0;
-        for (PaisDestinoDTO d : blFactory.getAll()) {
-            data[index][0] = d.getIdPaisDestino();
+        for (PaisOrigenDTO d : blFactory.getAll()) {
+            data[index][0] = d.getIdPaisOrigen();
             data[index][1] = d.getNombre();
             data[index][2] = d.getEstado();
             index++;
@@ -101,7 +101,7 @@ public class PPaises extends JPanel implements ActionListener {
                     String strID = table.getModel().getValueAt(row, 0).toString();
                     regAct = Integer.parseInt(strID);
                     try {
-                        dtoPais = blFactory.getBy(regAct);
+                        dtoPaisO = blFactory.getBy(regAct);
                         showRowData();
                     } catch (Exception f) {
                         System.out.println("");
@@ -113,21 +113,21 @@ public class PPaises extends JPanel implements ActionListener {
     }
 
     private void btnNuevoClick() {
-        dtoPais = null;
+        dtoPaisO = null;
         showRowData();
     }
 
     private void btnGuardarClick() {
-        boolean isDTONull = (dtoPais == null);
+        boolean isDTONull = (dtoPaisO == null);
         try {
             if (AppMSG.showConfirmYesNo("¿Seguro que desea " + ((isDTONull) ? "AGREGAR ?" : "ACTUALIZAR ?"))) {
                 if (isDTONull)
-                    dtoPais = new PaisDestinoDTO(txtNombre.getText().trim());
+                    dtoPaisO = new PaisOrigenDTO(txtNombre.getText().trim());
                 else
-                    dtoPais.setNombre(txtNombre.getText());
+                    dtoPaisO.setNombre(txtNombre.getText());
 
-                if (!((isDTONull) ? blFactory.add(dtoPais)
-                        : blFactory.upd(dtoPais)))
+                if (!((isDTONull) ? blFactory.add(dtoPaisO)
+                        : blFactory.upd(dtoPaisO)))
                     throw new Exception("Error al almacenar el registo...");
 
                 loadRowData();
@@ -143,7 +143,7 @@ public class PPaises extends JPanel implements ActionListener {
         try {
             if (AppMSG.showConfirmYesNo("Seguro que desea Eliminar?")) {
 
-                if (!blFactory.del(dtoPais.getIdPaisDestino()))
+                if (!blFactory.del(dtoPaisO.getIdPaisOrigen()))
                     throw new Exception("Error al eliminar...!");
 
                 loadRowData();
@@ -157,7 +157,7 @@ public class PPaises extends JPanel implements ActionListener {
 
     private void btnCancelarClick() {
         try {
-            if (dtoPais == null)
+            if (dtoPaisO == null)
                 loadRowData();
             showRowData();
         } catch (Exception ex) {
@@ -176,7 +176,7 @@ public class PPaises extends JPanel implements ActionListener {
         if (e.getSource() == btnRowFin)
             regAct = regMax;
         try {
-            dtoPais = blFactory.getBy(regAct);
+            dtoPaisO = blFactory.getBy(regAct);
             showRowData();
         } catch (Exception ex) {
             CMD.printlnError(ex.toString());
@@ -187,7 +187,7 @@ public class PPaises extends JPanel implements ActionListener {
      * FormDesing : pat_mic
      ************************/
     int tbAncho = 550, tbAlto = 150; // tabla de datos
-    private PatLabel lblTitulo = new PatLabel("Pais"),
+    private PatLabel lblTitulo = new PatLabel("Paises Origen"),
             lblIdPais = new PatLabel(" Código País :"),
             lblNombre = new PatLabel("*Nombre País:"),
             lblTotalReg = new PatLabel(" 0 de 0 ");

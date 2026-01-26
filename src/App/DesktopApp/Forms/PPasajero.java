@@ -133,7 +133,7 @@ public class PPasajero extends JPanel implements ActionListener {
                 if (isDTONull)
                     dtoPasajero = new PasajeroDTO(1, txtNombre.getText().trim(), txtApellido.getText().trim(),
                             txtCedula.getText().trim(), txtUidRfid.getText().trim(), txtEmail.getText().trim(),
-                            txtFechaNacimiento.getText().trim(), "");
+                            txtFechaNacimiento.getText().trim());
                 else
                     dtoPasajero.setNombre(txtNombre.getText());
 
