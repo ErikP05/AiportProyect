@@ -21,8 +21,8 @@ CREATE TABLE
         Nombre VARCHAR(15) NOT NULL UNIQUE,
         Descripcion VARCHAR(100) NULL,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
 CREATE TABLE
@@ -31,12 +31,12 @@ CREATE TABLE
         Serie VARCHAR(15) NOT NULL UNIQUE,
         CantidadAsientos INTEGER NOT NULL,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
-CREATE TABLE
-    IF NOT EXISTS Pais (
+CREATE TABLE IF NOT EXISTS
+    Pais (
         IdPais INTEGER PRIMARY KEY AUTOINCREMENT,
         Nombre TEXT NOT NULL UNIQUE,
         iso2 TEXT UNIQUE,
@@ -55,8 +55,8 @@ CREATE TABLE
         IdPaisOrigen INTEGER PRIMARY KEY AUTOINCREMENT,
         Nombre VARCHAR(15) NOT NULL UNIQUE,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
 CREATE TABLE
@@ -64,8 +64,8 @@ CREATE TABLE
         IdPaisDestino INTEGER PRIMARY KEY AUTOINCREMENT,
         Nombre VARCHAR(15) NOT NULL UNIQUE,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
 CREATE TABLE
@@ -79,8 +79,8 @@ CREATE TABLE
         Email VARCHAR(30) NOT NULL,
         FechaNacimiento DATETIME NOT NULL,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
 CREATE TABLE
@@ -90,8 +90,8 @@ CREATE TABLE
         IdPaisDestino INTEGER NOT NULL REFERENCES PaisDestino (IdPaisDestino),
         IdAvion INTEGER NOT NULL REFERENCES Avion (IdAvion),
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
 CREATE TABLE
@@ -102,23 +102,23 @@ CREATE TABLE
         EstadoCheckin VARCHAR(1) NOT NULL DEFAULT 'F',
         Asiento VARCHAR(2) NOT NULL,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
 -- Relación del tag con el pasajero
-CREATE TABLE
-    IF NOT EXISTS RFIDTag (
+CREATE TABLE IF NOT EXISTS
+    RFIDTag (
         IdRFIDTag INTEGER PRIMARY KEY AUTOINCREMENT,
         IdPasajero INTEGER NOT NULL REFERENCES Pasajero (IdPasajero),
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
 -- Auditoría del proceso (opcional pero recomendable)
-CREATE TABLE
-    IF NOT EXISTS CheckInLog (
+CREATE TABLE IF NOT EXISTS
+    CheckInLog (
         IdCheckInLog INTEGER PRIMARY KEY AUTOINCREMENT,
         IdRFIDTag TEXT NOT NULL,
         IdPasajero INTEGER,
@@ -126,8 +126,8 @@ CREATE TABLE
         ResultadoCode TEXT NOT NULL, -- OK, TAG_UNASSIGNED, INVALID_FLIGHT, etc.
         Mensaje TEXT,
         Estado VARCHAR(1) NOT NULL DEFAULT 'A',
-        FechaCreacion DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime')),
-        FechaModifica DATETIME NOT NULL DEFAULT (datetime ('now', 'localtime'))
+        FechaCreacion DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
+        FechaModifica DATETIME NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
 INSERT INTO
@@ -173,4 +173,21 @@ INSERT INTO
         FechaNacimiento
     )
 VALUES
-    (1, 'John', 'Doe', '123456789', 'RFID123456', '');
+    (
+        1,
+        'John',
+        'Doe',
+        '123456789',
+        'RFID123456',
+        '',
+        '1990-01-01'
+    ),
+    (
+        2,
+        'Jane',
+        'Smith',
+        '987654321',
+        'RFID654321',
+        '',
+        '1992-02-02'
+    );

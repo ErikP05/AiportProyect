@@ -2,6 +2,8 @@ package BusinessLogic;
 
 import java.util.List;
 
+import BusinessLogic.Entities.Pasajeroimp;
+import BusinessLogic.Interfaces.IPasajeroService;
 import BusinessLogic.Entities.CheckInServiceimp;
 import BusinessLogic.Interfaces.ICheckInService;
 import DataAccess.DAOs.AsientoDAO;
@@ -33,6 +35,10 @@ public class FactoryBL<T> {
         RFIDDAO rfidDAO = new RFIDDAO();
         AsientoDAO asientoDAO = new AsientoDAO();
         return new CheckInServiceimp(rfidDAO, reservaDAO, vueloDAO, asientoDAO);
+    }
+
+    public IPasajeroService createPasajeroService() throws AppException {
+        return new Pasajeroimp();
     }
 
     public List<T> getAll() throws AppException {
